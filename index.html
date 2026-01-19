@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Dashboard - Панель путешественника</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1><i class="fas fa-plane"></i> Travel Dashboard</h1>
+            <p class="subtitle">Панель управления для планирования путешествий</p>
+        </div>
+        <div class="controls">
+            <div class="location-info" id="currentLocation">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Определяем ваше местоположение...</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <aside class="sidebar">
+            <h3><i class="fas fa-plus-circle"></i> Добавить виджет</h3>
+            <div class="widget-buttons">
+                <button class="widget-btn" data-type="location">
+                    <i class="fas fa-map-marked-alt"></i> Карта
+                </button>
+                <button class="widget-btn" data-type="weather">
+                    <i class="fas fa-cloud-sun"></i> Погода
+                </button>
+                <button class="widget-btn" data-type="travelTodo">
+                    <i class="fas fa-tasks"></i> Список дел
+                </button>
+                <button class="widget-btn" data-type="news">
+                    <i class="fas fa-newspaper"></i> Новости
+                </button>
+            </div>
+            
+            <div class="instructions">
+                <h4><i class="fas fa-info-circle"></i> Инструкция:</h4>
+                <ul>
+                    <li>Нажмите на кнопку, чтобы добавить виджет</li>
+                    <li>Перетаскивайте виджеты, ухватив за заголовок</li>
+                    <li>Нажмите × чтобы закрыть виджет</li>
+                    <li>Используйте ⬇ чтобы свернуть виджет</li>
+                </ul>
+            </div>
+        </aside>
+
+        <section class="dashboard" id="dashboard">
+            <!-- Виджеты будут добавляться сюда -->
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-compass fa-3x"></i>
+                <h3>Панель путешественника пуста</h3>
+                <p>Добавьте виджеты, чтобы начать планирование поездки</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подключаем Yandex Maps API -->
+    
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=80c480ad-5491-4cfc-b772-e4cec54e2f1b&lang=ru_RU" type="text/javascript"></script>
+    
+    <!-- Главный модуль -->
+    <script type="module" src="main.js"></script>
+</body>
+</html>
